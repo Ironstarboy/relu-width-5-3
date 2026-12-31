@@ -1,0 +1,58 @@
+Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)
+3a6e22343031e93a162dfbb8b766c3b0b3a75008bbbcf239a82653396c3a3e78  Width53.lean
+
+real	1m18.139s
+user	1m44.544s
+sys	0m3.353s
+info: Width53.lean:2726:0: 'Width53.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2727:0: 'OMA.S_g_relu_minimal_width_5_3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2728:0: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2729:0: 'Width53.Upper.width_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2730:0: 'Width53.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2731:0: 'Width53.minimum_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2732:0: 'Width53.Explicit.normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2733:0: 'Width53.Explicit.polynomial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2734:0: 'Width53.Explicit.real_formula_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2735:0: 'Width53.Explicit.unit_cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2736:0: 'Width53.Explicit.unit_cube_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (22205 jobs).
+'Width53.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_g_relu_minimal_width_5_3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Upper.width_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.minimum_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Explicit.normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Explicit.polynomial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Explicit.real_formula_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Explicit.unit_cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Explicit.unit_cube_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m14.372s
+user	1m37.309s
+sys	0m1.683s
+RELEASE_AUDIT_PASS
+
+real	0m30.342s
+user	0m28.327s
+sys	0m1.996s
+6f11e61b8f5c2c2655281c1523e5fa993b729a760db7b119486103cb192df167  Width53.ndjson
+ 16323159 882473991 Width53.ndjson
+EXPORT_COMPLETE
+Lean default kernel accepts the solution
+
+real	2m28.986s
+user	2m28.463s
+sys	0m0.513s
+Lean default kernel accepts the solution
+
+real	3m2.384s
+user	3m1.306s
+sys	0m1.050s
+
+real	1m54.869s
+user	5m34.655s
+sys	0m0.380s
+b33ca5e8adf0453b94cc733dad8d06698bbe7c2a7d36abdbd753e70ef66d5eb6  Width53.ndjson.xz
+81128900 Width53.ndjson.xz
+FINAL_REPLAY_PASS

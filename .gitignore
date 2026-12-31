@@ -1,0 +1,6 @@
+/.lake/
+/certificate/Width53.ndjson.xz
+*.ndjson
+__pycache__/
+*.olean
+*.ilean

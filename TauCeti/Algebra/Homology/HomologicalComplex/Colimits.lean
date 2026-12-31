@@ -1,0 +1,107 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Mathlib.Algebra.Category.Grp.Preadditive
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HomologyFunctorAccessible
+import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
+import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+
+/-!
+# Colimits of homological complexes
+
+Mathlib's `Mathlib.Algebra.Homology.HomologicalComplexLimits` computes colimits of homological
+complexes degreewise, one shape at a time: a category with colimits of shape `J` gives homological
+complexes with colimits of shape `J`. This file packages these into the size-bounded class: a
+category with colimits of size `(w, w')` gives homological complexes with colimits of size
+`(w, w')` (`HomologicalComplex.hasColimitsOfSize`). Constructions stated for a category with all
+small colimits, such as the K-presheaf of germs of a presheaf, then apply to presheaves of
+complexes.
+
+It also records that, in an abelian category whose colimits of shape `J` are exact, the homology
+functors of homological complexes preserve colimits of shape `J`
+(`HomologicalComplex.preservesColimitsOfShape_homologyFunctor`).
+
+For complexes in a concrete category whose forgetful functor preserves filtered colimits, the
+elements of a filtered colimit are described as usual: each comes from some term of the diagram
+(`HomologicalComplex.isColimit_exists_rep`), and two elements of a term agree in the colimit iff
+they agree in a later term (`HomologicalComplex.isColimit_ι_eq_iff`). A filtered colimit of
+complexes of abelian groups that are `p`-torsion-free in some degree is therefore `p`-torsion-free
+in that degree (`HomologicalComplex.isSMulRegular_of_isColimit`).
+-/
+
+public section
+
+open CategoryTheory Limits
+
+namespace HomologicalComplex
+
+universe w w' v u
+
+variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] {ι : Type*} (c : ComplexShape ι)
+
+/-- Homological complexes in a category with colimits of size `(w, w')` have colimits of that
+size, computed degreewise. -/
+instance hasColimitsOfSize [HasColimitsOfSize.{w, w'} C] :
+    HasColimitsOfSize.{w, w'} (HomologicalComplex C c) :=
+  ⟨fun _ _ ↦ inferInstance⟩
+
+/-- In an abelian category whose colimits of shape `J` exist and are exact, the homology functor of
+homological complexes in degree `i` preserves colimits of shape `J`: it is isomorphic to the
+homology of the short complex at `i` (`HomologicalComplex.homologyFunctorIso`), and both forming
+that short complex and taking its homology preserve these colimits. -/
+instance preservesColimitsOfShape_homologyFunctor {A : Type*} [Category* A] [Abelian A]
+    {J : Type*} [Category* J] [HasColimitsOfShape J A] [HasExactColimitsOfShape J A] (i : ι) :
+    PreservesColimitsOfShape J (homologyFunctor A c i) :=
+  preservesColimitsOfShape_of_natIso (homologyFunctorIso A c i).symm
+
+section Elements
+
+variable {c} {J : Type*} [Category* J]
+
+section Concrete
+
+variable {FC : C → C → Type*} {CC : C → Type*} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
+  [ConcreteCategory C FC] [HasColimitsOfShape J C]
+  [PreservesColimitsOfShape J (CategoryTheory.forget C)]
+  {G : J ⥤ HomologicalComplex C c} {s : Cocone G} (hs : IsColimit s)
+
+include hs
+
+/-- If the forgetful functor of a concrete category preserves colimits of shape `J`, for instance
+the one from abelian groups for small filtered `J`, then every element of a colimit of complexes of
+shape `J` comes from a term of the diagram. -/
+lemma isColimit_exists_rep {i : ι} (x : ToType (s.pt.X i)) :
+    ∃ (j : J) (y : ToType ((G.obj j).X i)), (s.ι.app j).f i y = x :=
+  Concrete.isColimit_exists_rep _ (isColimitOfPreserves (eval C c i) hs) x
+
+/-- Two elements of a term of a filtered diagram of complexes agree in the colimit iff they agree
+in a later term. -/
+lemma isColimit_ι_eq_iff [IsFiltered J] {j : J} {i : ι} (x y : ToType ((G.obj j).X i)) :
+    (s.ι.app j).f i x = (s.ι.app j).f i y ↔
+      ∃ (k : J) (f : j ⟶ k), (G.map f).f i x = (G.map f).f i y :=
+  (isColimitOfPreserves (eval C c i) hs).eq_iff' x y
+
+end Concrete
+
+/-- A filtered colimit of complexes of abelian groups that are `p`-torsion-free in degree `i` is
+`p`-torsion-free in degree `i`. -/
+lemma isSMulRegular_of_isColimit [IsFiltered J] [HasColimitsOfShape J AddCommGrpCat.{w}]
+    [PreservesColimitsOfShape J (CategoryTheory.forget AddCommGrpCat.{w})]
+    {G : J ⥤ HomologicalComplex AddCommGrpCat.{w} c} {s : Cocone G} (hs : IsColimit s) {p : ℕ}
+    {i : ι} (hG : ∀ j, IsSMulRegular ((G.obj j).X i) p) : IsSMulRegular (s.pt.X i) p := by
+  refine .of_right_eq_zero_of_smul fun x hx ↦ ?_
+  obtain ⟨j, x, rfl⟩ := isColimit_exists_rep hs x
+  rw [← map_nsmul, ← map_zero ((s.ι.app j).f i).hom, isColimit_ι_eq_iff hs] at hx
+  obtain ⟨k, f, hf⟩ := hx
+  rw [← map_zero ((s.ι.app j).f i).hom, isColimit_ι_eq_iff hs]
+  exact ⟨k, f, hG k (by simpa using hf)⟩
+
+end Elements
+
+end HomologicalComplex

@@ -1,0 +1,13 @@
+ℹ [22205/22205] Built Width53 (73s)
+info: Width53.lean:2726:0: 'Width53.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2727:0: 'OMA.S_g_relu_minimal_width_5_3.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2728:0: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2729:0: 'Width53.Upper.width_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2730:0: 'Width53.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2731:0: 'Width53.minimum_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2732:0: 'Width53.Explicit.normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2733:0: 'Width53.Explicit.polynomial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2734:0: 'Width53.Explicit.real_formula_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2735:0: 'Width53.Explicit.unit_cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Width53.lean:2736:0: 'Width53.Explicit.unit_cube_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (22205 jobs).

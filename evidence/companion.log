@@ -1,0 +1,2 @@
+'Width53.Companion.topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width53.Companion.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
